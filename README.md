@@ -30,3 +30,6 @@ npm run dev -- --port 5174
 The frontend forwards every `/api/...` request (and the `/ws/...` live-call WebSocket) to Django (see `frontend/vite.config.js`); which Django port is set by `BACKEND_URL` in `frontend/.env` (now `http://127.0.0.1:8000`).
 
 **Live calls in the Simulator** (Sarvam STT/TTS + Gemini) need `SARVAM_API_KEY` and `LLM_API_KEY` in `backend/.env` (see `backend/.env.example`). Models and Sarvam VAD settings: `backend/voice_engine/live_models.yaml`.
+
+<img width="1358" height="594" alt="image" src="https://github.com/user-attachments/assets/88541dcd-fdd9-4d01-b336-bd8dc02a698e" />
+
