@@ -1,7 +1,6 @@
 # Voice AI Campaign Platform
 
-A web app to create AI voice-calling campaigns (upload a script, upload contacts, pick a dialer, schedule calls) and watch how they perform. Built from the Balsamiq wireframe `Your First Project (1).pdf`.
-
+A web app to create AI voice-calling campaigns (upload a script, upload contacts, pick a dialer, schedule calls).
 ```
 product-va/
 ├── backend/     Django + Django REST Framework  (YOU build models/serializers/views here)
