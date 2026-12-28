@@ -1,0 +1,38 @@
+# =====================================================================
+#  LIVE CALL MODELS (Simulator → real cascading pipeline)
+#  STT -> LLM -> TTS, same setup as valu-e-nable's models.yaml.
+#  Edit and save: the NEXT call uses it (no restart).
+#  Keys come from backend/.env: SARVAM_API_KEY, LLM_API_KEY (Gemini).
+#  Prices are USD.
+# =====================================================================
+
+stt:
+  provider: sarvam
+  model: saaras:v4
+  language_code: unknown          # auto-detect (Hindi / English / Hinglish)
+  # ---- Sarvam's own voice activity detection (VAD) ----
+  vad_signals: true               # Sarvam sends START_SPEECH / END_SPEECH events
+  high_vad_sensitivity: false     # true = also pick up faint / background speech
+  # optional fine tuning (leave empty for Sarvam's defaults)
+  start_speech_volume_threshold:
+  min_speech_frames:
+  negative_frames_count:
+  negative_frames_window:
+  positive_speech_threshold:
+  negative_speech_threshold:
+  pricing: {per_minute_usd: 0.0053}
+
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+  max_output_tokens: 675
+  thinking_budget: 0              # 0 = answer at once (fastest first token); empty = model default
+  pricing: {input_per_1m: 0.30, output_per_1m: 2.50}
+
+tts:
+  provider: sarvam
+  model: bulbul:v4-flash
+  language: en-IN
+  speaker: simran_en_customer
+  sample_rate: 24000
+  pricing: {per_minute_usd: 0.020}

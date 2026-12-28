@@ -1,0 +1,94 @@
+# =====================================================================
+#  AI MODEL CONFIGURATION  (STT -> LLM -> TTS)
+# =====================================================================
+#  To switch the model used for a stage:
+#     1. change the line under  "active:"  below
+#     2. save this file
+#  The NEXT call / chat uses the new model. No restart needed.
+#  (If the file has a mistake, the last good version stays in use and the
+#   error is shown at  GET /api/ai-settings/ .)
+#
+#  To add a model: copy an entry under "models:", change id / label / pricing.
+#  Don't delete a model that was ever used: set  enabled: false  instead.
+#
+#  All prices are in INR (₹), the currency the screens show.
+#  PRICES BELOW ARE PLACEHOLDERS. Replace them with the provider's current
+#  price list before trusting any cost number.
+#
+#  pricing units (one per stage):
+#     stt -> per_audio_minute     (input = price per minute of audio)
+#     llm -> per_1m_tokens        (input / output = price per 1,000,000 tokens)
+#     tts -> per_1k_chars         (input = price per 1,000 characters)
+# =====================================================================
+
+active:
+  stt: fake/stt-fast
+  llm: fake/llm-fast
+  tts: fake/tts-fast
+
+models:
+  stt:
+    - id: fake/stt-fast
+      label: Test voice listener (fast)
+      adapter: fake_stt            # a built-in simulator, no API key needed
+      enabled: true
+      pricing: {unit: per_audio_minute, input: 0.008}
+      params: {first_ms: 120}
+
+    - id: fake/stt-slow
+      label: Test voice listener (slow)
+      adapter: fake_stt
+      enabled: true
+      pricing: {unit: per_audio_minute, input: 0.004}
+      params: {first_ms: 300}
+
+    - id: sarvam/saarika
+      label: Sarvam AI - Saarika
+      adapter: sarvam_stt          # NOT written yet: keep enabled: false until it is
+      enabled: false
+      pricing: {unit: per_audio_minute, input: 0.006}
+      params: {language: hi-IN}
+
+  llm:
+    - id: fake/llm-fast
+      label: Test brain (fast, cheap)
+      adapter: fake_llm
+      enabled: true
+      pricing: {unit: per_1m_tokens, input: 0.15, output: 0.60}
+      params: {ttft_ms: 250}
+
+    - id: fake/llm-big
+      label: Test brain (slow, expensive)
+      adapter: fake_llm
+      enabled: true
+      pricing: {unit: per_1m_tokens, input: 2.50, output: 10.00}
+      params: {ttft_ms: 700, token_ms: 25}
+
+    - id: openai/gpt-4o-mini
+      label: OpenAI GPT-4o mini
+      adapter: openai_llm          # NOT written yet
+      enabled: false
+      pricing: {unit: per_1m_tokens, input: 0.15, output: 0.60}
+      params: {temperature: 0.4, max_tokens: 200}
+
+  tts:
+    - id: fake/tts-fast
+      label: Test voice speaker (fast)
+      adapter: fake_tts
+      enabled: true
+      pricing: {unit: per_1k_chars, input: 0.030}
+      params: {first_ms: 150}
+
+    - id: fake/tts-slow
+      label: Test voice speaker (slow)
+      adapter: fake_tts
+      enabled: true
+      pricing: {unit: per_1k_chars, input: 0.015}
+      params: {first_ms: 350}
+
+    - id: sarvam/bulbul
+      label: Sarvam AI - Bulbul
+      adapter: sarvam_tts          # NOT written yet
+      enabled: false
+      pricing: {unit: per_1k_chars, input: 0.015}
+      params: {voice: default}
